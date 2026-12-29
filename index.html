@@ -119,9 +119,8 @@ function renderCaseSummary(){
  const rows=scopeData(),caseLabel=caseScope==='old'?'舊案':'新案';
  if(!['new','old'].includes(caseScope)){$('overall-conclusion').innerHTML=savedOverall;document.querySelector('.unit-conclusions').innerHTML=savedUnits;}
  else{
- const counts=['執行中','待上線','洽談中','已結案','暫不合作'].map(s=>s+' '+rows.filter(x=>x.status===s).length+' 案').join('、');
- $('overall-conclusion').innerHTML='<h2>合作'+caseLabel+'結論</h2><p><strong>【AI決策結論】'+'本次依附件更新合作進度與實績，檢討方案保留來源內容。'+'</strong></p>';
- document.querySelector('.unit-conclusions').innerHTML=tabUnits.slice(1).map(u=>{const list=rows.filter(x=>x.unit===u);const sum=i=>list.reduce((n,x)=>n+(typeof x.actual[i]==='number'?x.actual[i]:0),0);return '<article><h3>'+esc(u)+' <small>'+list.length+' 案'+caseLabel+'</small></h3><div class="all-period-totals" style="color:#c62828;font-weight:700">全部期間實際加總<br>總人流：'+sum(0).toLocaleString('zh-TW')+' 人次<br>總業績：'+sum(1).toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:0})+' 元</div>'+list.map(x=>'<p><strong>'+esc(x.partner)+'／'+esc(x.name)+'</strong>｜'+esc(x.status)+'<br>人流 '+cell(rates(x)[0])+'；營收 '+cell(rates(x)[1])+'<br>'+esc(executionAdvice(x))+'</p>').join('')+'</article>';}).join('');
+ $('overall-conclusion').innerHTML='<h2>合作'+caseLabel+'結論</h2>';
+ document.querySelector('.unit-conclusions').innerHTML=tabUnits.slice(1).map(u=>{const list=rows.filter(x=>x.unit===u);const sum=i=>list.reduce((n,x)=>n+(typeof x.actual[i]==='number'?x.actual[i]:0),0);return '<article><h3>'+esc(u)+' <small>'+list.length+' 案'+caseLabel+'</small></h3><div class="all-period-totals" style="color:#c62828;font-weight:700">全部期間實際加總<br>總人流：'+sum(0).toLocaleString('zh-TW')+' 人次<br>總業績：'+sum(1).toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:0})+' 元</div></article>';}).join('');
  }
  syncUnitConclusions();
  document.querySelectorAll('#case-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===caseScope)));
